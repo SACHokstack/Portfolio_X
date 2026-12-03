@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { site, skills, achievements } from '@/data/site'
 
 export default function AboutPage() {
@@ -48,6 +49,21 @@ export default function AboutPage() {
             <li key={a}>{a}</li>
           ))}
         </ul>
+      </div>
+
+      <div>
+        <h2 className="mb-3 text-sm font-medium uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
+          Open Source
+        </h2>
+        <p className="text-[15px] text-neutral-600 dark:text-neutral-300">
+          Merged PRs to LMCache and OpenMed →{' '}
+          <Link
+            href="/work#opensource"
+            className="text-black underline dark:text-white"
+          >
+            see open source contributions
+          </Link>
+        </p>
       </div>
 
       <p className="text-[15px] text-neutral-500 dark:text-neutral-400">

@@ -14,7 +14,7 @@ export default function WorkPage() {
         const entries = jobs.filter((j) => j.kind === group.kind)
         if (entries.length === 0) return null
         return (
-          <section key={group.kind}>
+          <section key={group.kind} id={group.kind} className="scroll-mt-24">
             <h2 className="mb-3 text-sm font-medium uppercase tracking-widest text-neutral-400 dark:text-neutral-500">
               {group.label}
             </h2>
