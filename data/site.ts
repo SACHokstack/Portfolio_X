@@ -38,7 +38,7 @@ export type Project = {
   extraLinks?: { label: string; href: string }[]
 }
 
-export type JobKind = 'fulltime' | 'freelance' | 'research'
+export type JobKind = 'fulltime' | 'freelance' | 'research' | 'opensource'
 
 export type Job = {
   company: string
@@ -48,12 +48,14 @@ export type Job = {
   summary: string
   kind: JobKind
   link?: string
+  prs?: { label: string; href: string }[]
 }
 
 export const jobGroups: { kind: JobKind; label: string }[] = [
   { kind: 'fulltime', label: 'Experience' },
   { kind: 'freelance', label: 'Freelance' },
   { kind: 'research', label: 'Research' },
+  { kind: 'opensource', label: 'Open Source' },
 ]
 
 // Source of truth: resume (Oct 2026).
@@ -103,6 +105,32 @@ export const jobs: Job[] = [
     summary:
       'Cut accelerator memory for a large 3D nnU-Net segmentation model by redesigning multi-channel inputs as single-channel, improving GPU training efficiency.',
     kind: 'research',
+  },
+  {
+    company: 'LMCache',
+    role: 'Contributor',
+    period: 'Nov 2026 — Present',
+    location: 'Open source',
+    summary:
+      'Five merged PRs to the LMCache CLI: cache hit rates in `lmcache describe engine` and `describe kvcache`, reading per-L1 status maps in `describe kvcache`, and fixes so the CLI falls back from completions to chat only when completions is unsupported or a chat template is missing.',
+    kind: 'opensource',
+    link: 'https://github.com/LMCache/LMCache/pulls?q=is%3Apr+author%3ASACHokstack+is%3Amerged',
+    prs: [
+      { label: '#7042', href: 'https://github.com/LMCache/LMCache/pull/7042' },
+      { label: '#6987', href: 'https://github.com/LMCache/LMCache/pull/6987' },
+      { label: '#6592', href: 'https://github.com/LMCache/LMCache/pull/6592' },
+      { label: '#6563', href: 'https://github.com/LMCache/LMCache/pull/6563' },
+      { label: '#6349', href: 'https://github.com/LMCache/LMCache/pull/6349' },
+    ],
+  },
+  {
+    company: 'OpenMed',
+    role: 'Contributor',
+    period: 'Jun 2026',
+    location: 'Open source',
+    summary: 'Added a leakage heatmap by label × language for multilingual evaluation.',
+    kind: 'opensource',
+    prs: [{ label: '#725', href: 'https://github.com/maziyarpanahi/openmed/pull/725' }],
   },
 ]
 
@@ -186,9 +214,6 @@ export const achievements: string[] = [
   '2nd place, Agentic Track — Google Research × Kaggle MedGemma Impact Challenge ($5,000, 850+ teams)',
   'Midpoint & Small Prize — BIOxAI Hackathon, BioProtocol ($15,000, 5,000+ teams)',
   'Top 14 / 2,293 — NVIDIA-hosted hackathon · 3× national hackathon finalist',
-  'OpenMed PR #725 — leakage heatmap by label × language for multilingual eval',
-  'Merged open-source PR #6563 — LMCache/LMCache (github.com/LMCache/LMCache/pull/6563)',
-  'Merged open-source PR #6349 — LMCache/LMCache (github.com/LMCache/LMCache/pull/6349)',
   'Oracle Cloud Certified Architect',
 ]
 

@@ -51,6 +51,21 @@ export default function WorkPage() {
                   <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
                     {j.location} — {j.summary}
                   </p>
+                  {j.prs && j.prs.length > 0 && (
+                    <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                      {j.prs.map((pr) => (
+                        <a
+                          key={pr.href}
+                          href={pr.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-neutral-500 underline underline-offset-2 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
+                        >
+                          PR {pr.label}
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
