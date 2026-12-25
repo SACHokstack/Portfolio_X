@@ -18,13 +18,29 @@ export default function ProjectsPage() {
                 {p.year}
               </span>
             </div>
+            {p.award && (
+              <p className="mt-1 text-[15px] text-neutral-700 dark:text-neutral-300">
+                <a
+                  href={p.award.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline decoration-neutral-300 underline-offset-4 hover:text-black dark:decoration-neutral-700 dark:hover:text-white"
+                >
+                  {p.award.text}
+                </a>
+              </p>
+            )}
             <p className="mt-1 text-[15px] text-neutral-500 dark:text-neutral-400">
               <span className="text-neutral-400 dark:text-neutral-500">
                 {p.category} —{' '}
               </span>
               {p.description}
             </p>
-            <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
+              <span className="text-neutral-700 dark:text-neutral-300">Trade-off:</span>{' '}
+              {p.tradeoff}
+            </p>
+            <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-400">
               {p.tech.join(' · ')}
             </p>
             <div className="mt-2 flex flex-wrap gap-3 text-sm">

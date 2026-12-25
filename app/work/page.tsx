@@ -6,7 +6,7 @@ export default function WorkPage() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Work</h1>
         <p className="mt-2 text-neutral-500 dark:text-neutral-400">
-          Experience, freelance, and research — one timeline.
+          Experience, freelance, research, open source and education.
         </p>
       </div>
 

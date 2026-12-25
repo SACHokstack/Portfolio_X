@@ -3,12 +3,14 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import ThemeToggle from '@/components/ThemeToggle'
+import { posts } from '@/data/site'
 
 const links = [
   { href: '/about', label: 'about' },
   { href: '/work', label: 'work' },
   { href: '/projects', label: 'projects' },
-  { href: '/blog', label: 'blog' },
+  // Hidden until there is a post to read.
+  ...(posts.length > 0 ? [{ href: '/blog', label: 'blog' }] : []),
 ]
 
 export default function Navbar() {

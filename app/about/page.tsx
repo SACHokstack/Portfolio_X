@@ -46,7 +46,20 @@ export default function AboutPage() {
         </h2>
         <ul className="list-disc space-y-2 pl-5 text-[15px] text-neutral-600 dark:text-neutral-300">
           {achievements.map((a) => (
-            <li key={a}>{a}</li>
+            <li key={a.text}>
+              {a.href ? (
+                <a
+                  href={a.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline decoration-neutral-300 underline-offset-4 hover:text-black dark:decoration-neutral-700 dark:hover:text-white"
+                >
+                  {a.text}
+                </a>
+              ) : (
+                a.text
+              )}
+            </li>
           ))}
         </ul>
       </div>
@@ -56,7 +69,7 @@ export default function AboutPage() {
           Open Source
         </h2>
         <p className="text-[15px] text-neutral-600 dark:text-neutral-300">
-          Merged PRs to LMCache and OpenMed →{' '}
+          Merged PRs to LMCache, vLLM-Omni and OpenMed →{' '}
           <Link
             href="/work#opensource"
             className="text-black underline dark:text-white"

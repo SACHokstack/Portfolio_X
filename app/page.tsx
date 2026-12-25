@@ -78,10 +78,22 @@ export default function Home() {
                     {p.year}
                   </span>
                 </div>
-                <p className="mt-1 line-clamp-2 text-[15px] text-neutral-500 dark:text-neutral-400">
-                  {p.description}
-                </p>
               </Link>
+              {p.award && (
+                <p className="mt-1 text-[15px] text-neutral-700 dark:text-neutral-300">
+                  <a
+                    href={p.award.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline decoration-neutral-300 underline-offset-4 hover:text-black dark:decoration-neutral-700 dark:hover:text-white"
+                  >
+                    {p.award.text}
+                  </a>
+                </p>
+              )}
+              <p className="mt-1 line-clamp-2 text-[15px] text-neutral-500 dark:text-neutral-400">
+                {p.description}
+              </p>
             </li>
           ))}
         </ul>
